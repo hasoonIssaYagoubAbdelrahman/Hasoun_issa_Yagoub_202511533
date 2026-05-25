@@ -1,0 +1,56 @@
+/* ======================================================
+ASSIGNMENT 3 - STUDENT MANAGEMENT SYSTEM
+File Name: main.cpp (Main Application File)
+Student Name: Hasoon Issa Yaqoub Abdelrhman
+Student ID: 202511133
+Course: Data Science
+====================================================== */
+
+#include <iostream>
+#include "student.h" // Includes both header and implementation automatically
+
+using namespace std;
+
+int main() {
+    int userChoice;
+    
+    do {
+        cout << "\n=========================================\n";
+        cout << "        STUDENT MANAGEMENT SYSTEM        \n";
+        cout << "=========================================\n";
+        cout << " 1. Add Student Record\n";
+        cout << " 2. Display All Student Records\n";
+        cout << " 3. Search Student via ID\n";
+        cout << " 4. Update Existing Student Information\n";
+        cout << " 5. Remove/Delete Student Record\n";
+        cout << " 6. Exit Application\n";
+        cout << "-----------------------------------------\n";
+        cout << "Select an option (1-6): ";
+        cin >> userChoice;
+        
+        switch(userChoice) {
+            case 1:
+                addStudent();
+                break;
+            case 2:
+                displayStudents();
+                break;
+            case 3:
+                searchStudent();
+                break;
+            case 4:
+                updateStudent();
+                break;
+            case 5:
+                deleteStudent();
+                break;
+            case 6:
+                cout << "\nThank you for using the system. Goodbye!\n";
+                break;
+            default:
+                cout << "\n[Input Error] Please select a valid option between 1 and 6.\n";
+        }
+    } while (userChoice != 6);
+    
+    return 0;
+}

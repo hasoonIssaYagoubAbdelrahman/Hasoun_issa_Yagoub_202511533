@@ -1,0 +1,148 @@
+/* ======================================================
+ASSIGNMENT 3 - STUDENT MANAGEMENT SYSTEM
+File Name: student.cpp (Implementation File)
+Student Name: Hasoon Issa Yaqoub Abdelrhman
+Student ID: 202511133
+Course: Data Science
+====================================================== */
+
+#include <iostream>
+using namespace std;
+
+const int MAX_STUDENTS = 100;
+Student students[MAX_STUDENTS]; 
+int studentCount = 0;           
+
+// Function to add a new student to the array
+void addStudent() {
+    if (studentCount >= MAX_STUDENTS) {
+        cout << "\n[System Error] Storage is full!\n";
+        return;
+    }
+    
+    Student newStudent;
+    cout << "\nEnter Student ID: ";
+    cin >> newStudent.id;
+    cin.ignore(); 
+    
+    // Check if ID already exists
+    for (int i = 0; i < studentCount; i++) {
+        if (students[i].id == newStudent.id) {
+            cout << "[Duplicate Error] This ID is already registered.\n";
+            return;
+        }
+    }
+    
+    cout << "Enter Student Full Name: ";
+    getline(cin, newStudent.name);
+    
+    cout << "Enter Student Age: ";
+    cin >> newStudent.age;
+    cin.ignore(); 
+    
+    cout << "Enter Student Course/Major: ";
+    getline(cin, newStudent.course);
+    
+    students[studentCount] = newStudent;
+    studentCount++;
+    cout << "\n[Success] Student record created.\n";
+}
+
+// Function to display all saved students
+void displayStudents() {
+    if (studentCount == 0) {
+        cout << "\n[System Info] No records available to display.\n";
+        return;
+    }
+    
+    cout << "\n================= REGISTERED STUDENTS =================\n";
+    for (int i = 0; i < studentCount; i++) {
+        cout << "ID: " << students[i].id 
+             << " | Name: " << students[i].name 
+             << " | Age: " << students[i].age 
+             << " | Course: " << students[i].course << "\n";
+    }
+    cout << "=======================================================\n";
+}
+
+// Function to search for a specific student using ID
+void searchStudent() {
+    if (studentCount == 0) {
+        cout << "\n[System Info] No students registered yet.\n";
+        return;
+    }
+    
+    int targetId;
+    cout << "\nEnter Student ID to look up: ";
+    cin >> targetId;
+    
+    for (int i = 0; i < studentCount; i++) {
+        if (students[i].id == targetId) {
+            cout << "\n[Record Found]:\n";
+            cout << "-> ID: " << students[i].id << "\n";
+            cout << "-> Name: " << students[i].name << "\n";
+            cout << "-> Age: " << students[i].age << "\n";
+            cout << "-> Course: " << students[i].course << "\n";
+            return;
+        }
+    }
+    cout << "\n[System Info] Student ID " << targetId << " not found.\n";
+}
+
+// Function to update information of an existing student
+void updateStudent() {
+    if (studentCount == 0) {
+        cout << "\n[System Info] No students registered yet.\n";
+        return;
+    }
+    
+    int targetId;
+    cout << "\nEnter Student ID to modify: ";
+    cin >> targetId;
+    
+    for (int i = 0; i < studentCount; i++) {
+        if (students[i].id == targetId) {
+            cout << "\nRecord matched! Please provide new details:\n";
+            cin.ignore();
+            
+            cout << "Enter New Name: ";
+            getline(cin, students[i].name);
+            
+            cout << "Enter New Age: ";
+            cin >> students[i].age;
+            cin.ignore();
+            
+            cout << "Enter New Course: ";
+            getline(cin, students[i].course);
+            
+            cout << "\n[Success] Student record updated successfully.\n";
+            return;
+        }
+    }
+    cout << "\n[System Info] Student ID " << targetId << " not found.\n";
+}
+
+// Function to remove a student from the database
+void deleteStudent() {
+    if (studentCount == 0) {
+        cout << "\n[System Info] No records available to delete.\n";
+        return;
+    }
+    
+    int targetId;
+    cout << "\nEnter Student ID to remove: ";
+    cin >> targetId;
+    
+    for (int i = 0; i < studentCount; i++) {
+        if (students[i].id == targetId) {
+            // Shift elements to the left to overwrite the deleted student
+            for (int j = i; j < studentCount - 1; j++) {
+                students[j] = students[j + 1];
+            }
+            studentCount--;
+            cout << "\n[Success] Student record deleted permanently.\n";
+            return;
+        }
+    }
+    cout << "\n[System Info] Student ID " << targetId << " not found.\n";
+}

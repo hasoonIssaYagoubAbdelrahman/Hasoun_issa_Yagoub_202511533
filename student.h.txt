@@ -1,0 +1,33 @@
+/* ======================================================
+ASSIGNMENT 3 - STUDENT MANAGEMENT SYSTEM
+File Name: student.h (Header File)
+Student Name: Hasoon Issa Yaqoub Abdelrhman
+Student ID: 202511133
+Course: Data Science
+====================================================== */
+
+#ifndef STUDENT_H
+#define STUDENT_H
+
+#include <string>
+using namespace std;
+
+// structure definition for student details
+struct Student {
+    int id;
+    string name;
+    int age;
+    string course;
+};
+
+// Functions declarations
+void addStudent();
+void displayStudents();
+void searchStudent();
+void updateStudent();
+void deleteStudent();
+
+// Automatic inclusion to fix Code::Blocks compiler paths
+#include "student.cpp"
+
+#endif
